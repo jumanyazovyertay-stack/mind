@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindGrowth – Psixologik o‘yinlar laboratoriyasi</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🧠</div>
+        <div>
+          <h1 class="brand-title">MindGrowth</h1>
+          <p class="brand-subtitle">Psixologik o‘yinlar laboratoriyasi</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" type="button" id="btnResetNatijalar" title="Natijalarni tozalash">
+          Natijani tozalash
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <h2 class="hero-title">Miya va kayfiyatni o‘stiramiz!</h2>
+          <p class="hero-text">
+            Maktab o‘quvchilari uchun qiziqarli, interaktiv psixologik mini-o‘yinlar. Har bir o‘yin ball va rag‘bat bilan tugaydi.
+          </p>
+        </div>
+
+        <div class="menu-grid" role="navigation" aria-label="Bosh menyu">
+          <button class="menu-btn" type="button" data-nav="games">
+            <span class="menu-emoji" aria-hidden="true">🎮</span>
+            <span>O‘yinlar</span>
+          </button>
+          <button class="menu-btn" type="button" data-nav="results">
+            <span class="menu-emoji" aria-hidden="true">🏆</span>
+            <span>Natijalar</span>
+          </button>
+          <button class="menu-btn" type="button" data-nav="advice">
+            <span class="menu-emoji" aria-hidden="true">💡</span>
+            <span>Psixolog maslahatlari</span>
+          </button>
+          <button class="menu-btn menu-btn-exit" type="button" data-nav="exit">
+            <span class="menu-emoji" aria-hidden="true">🚪</span>
+            <span>Chiqish</span>
+          </button>
+        </div>
+
+        <div class="hint">
+          <div class="hint-card">
+            <div class="hint-title">Qanday o‘ynaladi?</div>
+            <div class="hint-text">
+              Har bir o‘yinni tanlang. “Boshlash” tugmasini bosing, savollarga javob bering yoki topshiriqni bajaring.
+              Yakunda natija va rag‘bat ko‘rinadi.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMES MENU -->
+      <section id="view-games" class="view">
+        <div class="page-head">
+          <button class="back-btn" type="button" data-nav="home">Ortga</button>
+          <div>
+            <h2 class="page-title">O‘yinlar</h2>
+            <p class="page-subtitle">10 ta interaktiv psixologik mini-o‘yin</p>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card">
+            <h3>1. Kayfiyatni top</h3>
+            <p>Yuz ifodasini tanlang va ball to‘plang.</p>
+            <button class="primary-btn" type="button" data-game="mood">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>2. Salbiy fikrni ijobiyga aylantir</h3>
+            <p>Salbiy gapni ijobiy variantga almashtiring.</p>
+            <button class="primary-btn" type="button" data-game="reframe">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>3. Diqqatni top</h3>
+            <p>Kerakli shaklni tez bosib ball yig‘ing.</p>
+            <button class="primary-btn" type="button" data-game="attention">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>4. Xotira kartalari</h3>
+            <p>Bir xil rasmlarni toping: juftlikni topish.</p>
+            <button class="primary-btn" type="button" data-game="memory">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>5. Tez fikrla</h3>
+            <p>10 soniyada mantiqiy savollarga javob bering.</p>
+            <button class="primary-btn" type="button" data-game="fastthink">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>6. Rang tanlash testi</h3>
+            <p>Rang tanlang: psixologik tavsif chiqadi.</p>
+            <button class="primary-btn" type="button" data-game="color">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>7. Stressni yeng</h3>
+            <p>Stressga mos to‘g‘ri yechimni tanlang.</p>
+            <button class="primary-btn" type="button" data-game="stress">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>8. So‘zlardan hikoya tuz</h3>
+            <p>5 ta so‘zdan kichik hikoya yozing.</p>
+            <button class="primary-btn" type="button" data-game="story">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>9. Qaror qabul qilish</h3>
+            <p>Vaziyatni tanlang va natija oling.</p>
+            <button class="primary-btn" type="button" data-game="decision">O‘ynash</button>
+          </article>
+
+          <article class="game-card">
+            <h3>10. Motivatsiya g‘ildiragi</h3>
+            <p>G‘ildirakni aylantiring: motivatsion topshiriq chiqadi.</p>
+            <button class="primary-btn" type="button" data-game="wheel">O‘ynash</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="view-results" class="view">
+        <div class="page-head">
+          <button class="back-btn" type="button" data-nav="home">Ortga</button>
+          <div>
+            <h2 class="page-title">Natijalar</h2>
+            <p class="page-subtitle">Umumiy ball va eng yaxshi sessiyalar</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-title">Umumiy ball (sessiyalar yig‘indisi)</div>
+            <div class="stat-value" id="overallTotal">0</div>
+            <div class="stat-sub" id="overallCount">0 ta sessiya</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Eng yuqori sessiya</div>
+            <div class="stat-value" id="bestTotal">0</div>
+            <div class="stat-sub" id="bestDate">—</div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3 class="panel-title">Eng yaxshi natijalar</h3>
+            <ol class="best-list" id="bestList"></ol>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title">Oxirgi o‘yin</h3>
+            <div id="lastSummary" class="last-summary">
+              Natijalar hali yo‘q.
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="primary-btn" type="button" data-nav="games">O‘yin tanlash</button>
+        </div>
+      </section>
+
+      <!-- ADVICE -->
+      <section id="view-advice" class="view">
+        <div class="page-head">
+          <button class="back-btn" type="button" data-nav="home">Ortga</button>
+          <div>
+            <h2 class="page-title">Psixolog maslahatlari</h2>
+            <p class="page-subtitle">Qisqa va foydali tavsiyalar</p>
+          </div>
+        </div>
+
+        <div class="advice-grid">
+          <article class="advice-card">
+            <h3>Stressni kamaytirish</h3>
+            <ul>
+              <li>3 marta sekin nafas oling: 4 soniya yutib, 4 soniya ushlab, 4 soniyada chiqarib.</li>
+              <li>O‘zingizga “Hozir men tinchlanaman” deb ayting.</li>
+              <li>10 soniya pauza qiling: javob berishdan oldin o‘ylab oling.</li>
+            </ul>
+          </article>
+          <article class="advice-card">
+            <h3>Ijobiy fikrlash</h3>
+            <ul>
+              <li>Xato bo‘lsa ham, “Men o‘rganayapman” degan fikrni tanlang.</li>
+              <li>Bugun 1 ta kichik yutuqni yozib qo‘ying.</li>
+              <li>O‘zingizni do‘stingizdek qo‘llang: mehrli so‘z ishlating.</li>
+            </ul>
+          </article>
+          <article class="advice-card">
+            <h3>Diqqatni rivojlantirish</h3>
+            <ul>
+              <li>Telefon/telefonga chalg‘imaslik uchun 2-3 daqiqa “fokus rejimi” qiling.</li>
+              <li>Vazifani kichik bo‘laklarga bo‘ling va navbat bilan bajaring.</li>
+              <li>Har 20-25 daqiqada 1-2 daqiqa dam oling.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="primary-btn" type="button" data-nav="games">O‘yinlar bo‘limi</button>
+        </div>
+      </section>
+
+      <!-- EXIT -->
+      <section id="view-exit" class="view">
+        <div class="page-head">
+          <button class="back-btn" type="button" data-nav="home">Ortga</button>
+          <div>
+            <h2 class="page-title">Chiqish</h2>
+            <p class="page-subtitle">Tinch va xotirjam bo‘ling</p>
+          </div>
+        </div>
+
+        <div class="exit-card">
+          <p class="exit-text">
+            Agar o‘yin tugagan bo‘lsa, brauzer oynasini yoping yoki keyinroq yana kirib o‘ynang.
+          </p>
+          <button class="primary-btn" type="button" data-nav="games">Yana o‘ynash</button>
+        </div>
+      </section>
+
+      <!-- GAME CONTAINERS -->
+      <section id="view-game-mood" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Kayfiyatni top</h2>
+            <div class="muted">5 ta yuz ifodasi. To‘g‘ri javobga ball beriladi.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Emotsiyani tanlang. Har savolda 4 ta variant bo‘ladi.</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="round-counter" id="moodCounter"></div>
+              <div class="face-box" id="moodFace" aria-label="Yuz ifodasi"></div>
+            </div>
+            <div class="options-grid" id="moodOptions"></div>
+            <div class="feedback" id="moodFeedback" aria-live="polite"></div>
+            <button class="secondary-btn" type="button" id="moodNext" hidden>Keyingi</button>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="moodResult"></div>
+            <p class="result-sub" id="moodDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-reframe" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Salbiy fikrni ijobiyga aylantir</h2>
+            <div class="muted">5 ta misol. To‘g‘ri ijobiy variantga ball.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Salbiy fikrni ijobiy va foydali jumlaga aylantiring.</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="round-counter" id="reframeCounter"></div>
+              <div class="prompt-box" id="reframePrompt"></div>
+            </div>
+            <div class="options-grid" id="reframeOptions"></div>
+            <div class="feedback" id="reframeFeedback" aria-live="polite"></div>
+            <button class="secondary-btn" type="button" id="reframeNext" hidden>Keyingi</button>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="reframeResult"></div>
+            <p class="result-sub" id="reframeDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-attention" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Diqqatni top</h2>
+            <div class="muted">6 ta tur. Faqat kerakli shaklni bos.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Har turda maqsad shakl chiqadi. Kerakli shaklni tez bos!</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="round-counter" id="attCounter"></div>
+              <div class="target-box">
+                <div class="target-label">Maqsad shakl:</div>
+                <div class="target-shape" id="attTarget"></div>
+              </div>
+              <div class="timer-box">
+                <div class="timer-label">Vaqt:</div>
+                <div class="timer-value" id="attTimer">4.0</div>
+              </div>
+            </div>
+
+            <div class="shapes-grid" id="attGrid" aria-label="Shakllar panellari"></div>
+            <div class="feedback" id="attFeedback" aria-live="polite"></div>
+            <button class="secondary-btn" type="button" id="attNext" hidden>Keyingi</button>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="attResult"></div>
+            <p class="result-sub" id="attDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-memory" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Xotira kartalari</h2>
+            <div class="muted">Juftlikni toping. Har moslik uchun ball.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Kartalarni aylantiring. Bir xil rasmlar juftligini toping.</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="round-counter" id="memCounter"></div>
+              <div class="muted">Topilgan juftlik: <span id="memFound">0</span> / <span id="memPairsTotal">6</span></div>
+            </div>
+            <div class="cards-grid" id="memGrid" aria-label="Xotira kartalari"></div>
+            <div class="feedback" id="memFeedback" aria-live="polite"></div>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="memResult"></div>
+            <p class="result-sub" id="memDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-fastthink" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Tez fikrla</h2>
+            <div class="muted">10 soniya. Mantiqiy savolga javob berish.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Har safar savol chiqadi. Vaqt tugasa, o‘yin avtomatik yakunlanadi.</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="timer-box">
+                <div class="timer-label">Qolgan vaqt:</div>
+                <div class="timer-value" id="ftTimer">10.0</div>
+              </div>
+              <div class="round-counter" id="ftCounter"></div>
+            </div>
+            <div class="prompt-box" id="ftQuestion"></div>
+            <div class="options-grid" id="ftOptions"></div>
+            <div class="feedback" id="ftFeedback" aria-live="polite"></div>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="ftResult"></div>
+            <p class="result-sub" id="ftDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-color" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Rang tanlash testi</h2>
+            <div class="muted">Bitta rang tanlang: psixologik tavsif chiqadi.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Sizga ko‘proq yoqadigan rangni tanlang.</p>
+            <button class="primary-btn" type="button" data-action="start">Testni boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="color-grid" id="colorOptions" aria-label="Ranglar"></div>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="colorResult"></div>
+            <div class="result-sub" id="colorDetails"></div>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-stress" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Stressni yeng</h2>
+            <div class="muted">5 ta vaziyat. To‘g‘ri yechim uchun ball.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Stressni kamaytiradigan eng to‘g‘ri tanlovni qiling.</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="round-counter" id="stCounter"></div>
+              <div class="prompt-box" id="stScenario"></div>
+            </div>
+            <div class="options-grid" id="stOptions"></div>
+            <div class="feedback" id="stFeedback" aria-live="polite"></div>
+            <button class="secondary-btn" type="button" id="stNext" hidden>Keyingi</button>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="stResult"></div>
+            <p class="result-sub" id="stDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-story" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>So‘zlardan hikoya tuz</h2>
+            <div class="muted">5 ta so‘z. Kichik hikoya yozing.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">“Boshlash” tugmasi tasodifiy 5 ta so‘zni beradi.</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="muted">Quyidagi 5 ta so‘zni hikoyangizda ishlating:</div>
+            </div>
+            <div class="word-chips" id="storyWords"></div>
+            <textarea class="story-area" id="storyText" rows="6" placeholder="Hikoyangizni bu yerga yozing..."></textarea>
+            <div class="form-row">
+              <button class="primary-btn" type="button" id="storyCheck">Natijani hisoblash</button>
+              <div class="muted" id="storyHint"></div>
+            </div>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="storyResult"></div>
+            <p class="result-sub" id="storyDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-decision" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Qaror qabul qilish</h2>
+            <div class="muted">5 ta vaziyat. Tanlovga qarab natija chiqadi.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Har vaziyatda eng mos qarorni tanlang.</p>
+            <button class="primary-btn" type="button" data-action="start">Boshlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="round-top">
+              <div class="round-counter" id="decCounter"></div>
+              <div class="prompt-box" id="decScenario"></div>
+            </div>
+            <div class="options-grid" id="decOptions"></div>
+            <div class="feedback" id="decFeedback" aria-live="polite"></div>
+            <button class="secondary-btn" type="button" id="decNext" hidden>Keyingi</button>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="decResult"></div>
+            <p class="result-sub" id="decDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-game-wheel" class="view game-view">
+        <div class="game-head">
+          <button class="back-btn" type="button" data-nav="games">Ortga</button>
+          <div>
+            <h2>Motivatsiya g‘ildiragi</h2>
+            <div class="muted">G‘ildirakni aylantiring va yangi motivatsion topshiriq oling.</div>
+          </div>
+          <div class="score-chip">Ball: <span class="score-value">0</span></div>
+        </div>
+
+        <div class="game-body">
+          <div class="game-start">
+            <p class="instructions">Har safar g‘ildirak aylantiriladi va topshiriq chiqadi.</p>
+            <button class="primary-btn" type="button" data-action="start">G‘ildirakni tayyorlash</button>
+          </div>
+
+          <div class="game-round" hidden>
+            <div class="wheel-wrap">
+              <canvas id="wheelCanvas" width="320" height="320" aria-label="Motivatsiya g‘ildiragi" role="img"></canvas>
+              <div class="wheel-pointer" aria-hidden="true">⬆️</div>
+            </div>
+            <div class="form-row">
+              <button class="primary-btn" type="button" id="wheelSpin">Aylantirish</button>
+              <div class="muted" id="wheelStatus"></div>
+            </div>
+          </div>
+
+          <div class="game-result" hidden>
+            <h3>Natija</h3>
+            <div class="result-big" id="wheelResult"></div>
+            <p class="result-sub" id="wheelDetails"></p>
+            <button class="primary-btn" type="button" data-action="save">Natijani saqlash va davom etish</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-text">
+        MindGrowth — o‘quvchilarga diqqat, kayfiyat va ijobiy fikrlashni rivojlantirishga yordam beradi.
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
